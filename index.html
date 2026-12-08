@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>404 — Delirium Press</title>
+  
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #eee9e2;
+      color: #111111;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 700px;
+    }
+    
+    .top {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 65px;
+    }
+    
+    .error {
+      font-family: Impact, Arial Black, sans-serif;
+      font-size: clamp(100px, 22vw, 180px);
+      line-height: .9;
+      color: #f00083;
+      margin: 0 0 35px;
+    }
+    
+    h1 {
+      font-family: Impact, Arial Black, sans-serif;
+      font-size: clamp(35px, 8vw, 65px);
+      line-height: 1;
+      margin: 10px 0;
+      text-transform: uppercase;
+    }
+    
+    h1.feature {
+      color: #f00083;
+    }
+    
+    .description {
+      margin-top: 40px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #555555;
+    }
+    
+    .reload {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 18px 30px;
+      background: #111111;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      transition: background .2s;
+    }
+    
+    .reload:hover {
+      background: #f00083;
+    }
+    
+    .audio-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 18px 30px;
+      background: #111111;
+      color: #f00083;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      font-family: Arial, Helvetica, sans-serif;
+      transition: background .2s;
+    }
+    
+    .audio-button:hover {
+      background: #f00083;
+      color: #ffffff;
+    }
+    
+    .audio-button:disabled {
+      opacity: .6;
+      cursor: default;
+    }
+    
+    .hint {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #888888;
+      line-height: 1.6;
+    }
+    
+    footer {
+      margin-top: 75px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #999999;
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="container">
+  
+  <div class="top">
+    DELIRIUM PRESS · SYSTEM STATUS: QUESTIONABLE
+  </div>
+  
+  <div class="error">404</div>
+  
+  <h1>NON È UN BUG.</h1>
+  <h1 class="feature">È UNA FEATURE.</h1>
+  
+  <audio id="secretAudio" preload="auto">
+    <source src="https://res.cloudinary.com/wbmcecug/video/upload/v1796730529/Recording_1.mp3" type="audio/mpeg">
+  </audio>
+  
+  <button id="playButton" class="audio-button">
+    ▶ PLAY TRANSMISSION
+  </button>
+  
+  <div class="description">
+    Se le informazioni ricevute non ti hanno soddisfatto...
+    Spegni e riaccendi, ricarica la pagina, insomma datti da fare!
+  </div>
+  
+  
+  <footer>
+    DELIRIUM PRESS · 2026
+  </footer>
+
+</main>
+
+<script>
+  
+  const audio = document.getElementById('secretAudio');
+  const playButton = document.getElementById('playButton');
+  
+  const FADE_DURATION = 5;
+  
+  playButton.addEventListener('click', async () => {
+    audio.pause();
+    audio.currentTime = 0;
+    audio.volume = 1;
+    
+    playButton.disabled = true;
+    playButton.textContent = '■ TRANSMISSION ACTIVE';
+    
+    try {
+      await audio.play();
+    } catch (error) {
+      playButton.disabled = false;
+      playButton.textContent = '▶ PLAY TRANSMISSION';
+      console.error('TRANSMISSION FAILED', error);
+    }
+  });
+  
+  audio.addEventListener('timeupdate', () => {
+    const remaining = audio.duration - audio.currentTime;
+    
+    if (remaining <= FADE_DURATION && remaining > 0) {
+      audio.volume = Math.max(0, remaining / FADE_DURATION);
+    }
+  });
+  
+  audio.addEventListener('ended', () => {
+    audio.volume = 1;
+    playButton.disabled = false;
+    playButton.textContent = '↻ REPLAY TRANSMISSION';
+  });
+  
+  console.log(`
+  ╔══════════════════════════════════════╗
+  ║       COMUNICAZIONE RISERVATA        ║
+  ╚══════════════════════════════════════╝
+
+  La release è confermata.
+
+  DATA: 10 DICEMBRE 2026
+  ORA: 16:45 CET
+  TIMEZONE: Europe/Rome
+
+  Il problema è stato identificato.
+  Il responsabile sarà appeso per i pollici.
+  Il bug è in WIP.
+
+
+  LO GIURO SU JIRA.
+
+  DELIRIUM PRESS
+  Beyond sound. Beyond reason.
+  `);
+  
+  console.log(
+      "%c Se sei arrivato fin qui, non sei un pivello. ",
+      "color:#888888;font-style:italic;"
+  );
+
+</script>
+
+</body>
+</html>
